@@ -1,0 +1,35 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:vm="clr-namespace:ValidationDbDemo.ViewModels"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        x:CompileBindings="False"
+        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="320"
+        Width="400" Height="320"
+        x:Class="ValidationDbDemo.MainWindow"
+        Title="ValidationDbDemo">
+          <StackPanel Margin="15" Spacing="10">
+
+        <TextBox Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                 Watermark="Название товара"/>
+
+
+        <ComboBox ItemsSource="{Binding Categories}"
+                  SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
+                  DisplayMemberBinding="{Binding Name}"
+                  PlaceholderText="Выберите категорию"/>
+
+
+        <TextBox Text="{Binding PriceText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                 Watermark="Цена"/>
+
+        <WrapPanel>
+			<Button Content="Сохранить"
+                    Command="{Binding SaveCommand}"
+                    Margin="0,0,10,10"/>
+			<Button Content="Отмена"
+                  
+                    Margin="0,0,10,10"/>
+        </WrapPanel>
+       </StackPanel>
+</Window>
